@@ -1,6 +1,5 @@
-# Child Panel v2 — Features
+# MC Store BD (Child Panel v2) — Features
 
-Upgrade of the DertoWeb Child Panel (Minecraft server store). Original stack and behaviour are preserved: Node.js 22 + Express + SQLite, Main Panel HMAC/UPI flow, Minecraft plugin delivery queue with confirm/success tokens, Discord OAuth, customer 2FA, wallet ledger. All original tests still pass, plus new v2 tests (222 total).
 
 ## Bangladesh payments (new)
 1. **Manual mobile banking** — bKash, Nagad, Rocket, Upay. Customer sends money to the store number, submits sender number + TrxID in Account → Wallet; admin approves/rejects under Admin → BD deposits. Wallet credited exactly once on approval (same ledger path as UPI). Duplicate TrxID blocked; max 3 open BD deposits per customer; BD min/max configurable.

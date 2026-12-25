@@ -1,4 +1,6 @@
-🌐 DertoWeb Child Panel — v2 (Bangladesh-ready upgrade)
+🌐 MC Store BD — Minecraft Server Store Panel (v2, Bangladesh-ready)
+
+Based on the DertoWeb Child Panel (open-source, updated with the original author's permission). This v2 fork is rebranded as **MC Store BD** and adds full Bangladesh payment support.
 
 > **v2 update:** This fork adds full Bangladesh payment support (bKash / Nagad / Rocket / Upay manual deposits with admin TrxID review, plus optional SSLCommerz), a store-currency switch (INR ₹ ↔ BDT ৳), coupons, gift cards, product reviews, wishlist, support tickets, announcements, editable Terms/Privacy/Refund/FAQ pages, stock limits, compare-at discount pricing, and more. The original India UPI/Main Panel flow is unchanged. See `FEATURES.md` for the full list. Tests: `npm test` — 222 passed.
 

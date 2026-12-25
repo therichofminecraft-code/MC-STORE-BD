@@ -1,7 +1,6 @@
 {
-  "name": "child-panel",
+  "name": "mc-store-bd",
   "version": "2.0.0",
-  "description": "Child Panel - Minecraft webstore (Node.js + Express + SQLite) | India UPI + Bangladesh bKash/Nagad/Rocket/Upay/SSLCommerz payments, coupons, reviews, gift cards, tickets & 100+ features",
   "private": true,
   "main": "server.js",
   "engines": {
