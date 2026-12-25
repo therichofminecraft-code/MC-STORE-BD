@@ -522,6 +522,23 @@ class Client {
   ok(sum2 === bals2, 'v2: ledger still balances after BD/giftcard/coupon movements', { sum2, bals2 });
   r = await A2.put('/api/admin/settings/currency', { currency: 'INR' }); ok(r.status === 200, 'v2: currency restored to INR for any later checks');
 
+  /* ---------- MC Store BD: activation-free standalone setup ---------- */
+  section('Standalone setup (no activation code)');
+  {
+    const fresh = new Client(BASE); await fresh.session();
+    r = await fresh.post('/api/setup/standalone', { email: 'bd@example.com', password: 'a-long-password-1', passwordConfirm: 'a-long-password-1', publicUrl: BASE, currency: 'BDT', storeName: 'MC Store BD' });
+    ok(r.status === 409 && r.json.error.code === 'already_configured', 'standalone: second setup blocked once configured', r.json);
+    const st = await fresh.get('/api/setup/status');
+    ok(st.json.configured === true && st.json.standalone === false, 'standalone: status reports linked mode when Main Panel present', st.json);
+    // Full fresh-DB standalone e2e lives in test/standalone.js (separate process).
+    const { execFileSync } = require('child_process');
+    let out = '';
+    try { out = execFileSync(process.execPath, [path.join(__dirname, 'standalone.js')], { encoding: 'utf8', timeout: 120000 }); }
+    catch (e) { out = String(e.stdout || '') + String(e.stderr || ''); ok(false, 'standalone e2e crashed', out.slice(-2000)); }
+    const m = out.match(/Standalone: (\d+) passed, (\d+) failed/);
+    ok(!!m && m[2] === '0', 'standalone e2e (fresh DB, no code): ' + (m ? m[1] : '?') + ' checks passed', m ? undefined : out.slice(-2000));
+  }
+
   console.log(`\n${pass} passed, ${fail} failed`);
   if (process.env.UI_KEEP) {            // keep everything running so a browser UI test can drive the real server
     console.log('UI_READY ' + JSON.stringify({ base: BASE, key: global.__KEY, main: MAINURL }));

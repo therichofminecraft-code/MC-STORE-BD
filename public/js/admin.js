@@ -35,7 +35,7 @@
     MK.clear(root);
     var email = inp('', { type: 'email', autocomplete: 'username' }), pw = inp('', { type: 'password', autocomplete: 'current-password' });
     var out = h('div'); var go = h('button', { class: 'btn', type: 'submit', text: 'Log in' });
-    var f = h('form', { class: 'panel narrow', style: { margin: 'clamp(20px,5vw,60px) auto' } }, h('h2', { text: 'Store admin' }), h('p', { class: 'sub', text: 'Sign in with the owner email from your Main Panel.' }), msg ? h('div', { class: 'alert warn', text: msg }) : null, out, field('Email', email), field('Password', pw), go);
+    var f = h('form', { class: 'panel narrow', style: { margin: 'clamp(20px,5vw,60px) auto' } }, h('h2', { text: 'Store admin' }), h('p', { class: 'sub', text: 'Sign in with the admin email you created during setup (MC Store BD — no activation code needed).' }), msg ? h('div', { class: 'alert warn', text: msg }) : null, out, field('Email', email), field('Password', pw), go);
     f.addEventListener('submit', function (e) {
       e.preventDefault(); go.disabled = true; MK.clear(out);
       MK.post('/api/admin/login', { email: email.value.trim(), password: pw.value }).then(function (r) { MK.adminCsrf = r.csrf; start(r.email); }).catch(function (x) { go.disabled = false; out.appendChild(h('div', { class: 'alert bad', text: x.message })); });

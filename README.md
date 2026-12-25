@@ -1,10 +1,11 @@
-🌐 MC Store BD — Minecraft Server Store Panel (v2, Bangladesh-ready)
+🌐 MC Store BD — Minecraft Server Store Panel (v2.1, Bangladesh-ready, no activation code)
 
 Based on the DertoWeb Child Panel (open-source, updated with the original author's permission). This v2 fork is rebranded as **MC Store BD** and adds full Bangladesh payment support.
 
-> **v2 update:** This fork adds full Bangladesh payment support (bKash / Nagad / Rocket / Upay manual deposits with admin TrxID review, plus optional SSLCommerz), a store-currency switch (INR ₹ ↔ BDT ৳), coupons, gift cards, product reviews, wishlist, support tickets, announcements, editable Terms/Privacy/Refund/FAQ pages, stock limits, compare-at discount pricing, and more. The original India UPI/Main Panel flow is unchanged. See `FEATURES.md` for the full list. Tests: `npm test` — 222 passed.
+> **v2.1 update:** **No activation code.** First-run setup now needs only store name, admin email, public URL, currency and password — the store runs fully standalone (BD manual/SSLCommerz payments, Minecraft plugin delivery, Discord login all work with no Main Panel). The old one-time Main Panel code is optional compatibility only. The storefront also gets a Bangladesh-inspired green/red design (`public/css/bd-theme.css`): animated aurora background, floating glass cards with shine sweep, staggered entrance and scroll-reveal animations (with `prefers-reduced-motion` support). See `FEATURES.md`. Tests: `npm test` — 225 passed.
 
-**Quick v2 setup (Bangladesh):** Admin → Payments → *Bangladesh payments*: enable it, enter your bKash/Nagad/Rocket/Upay numbers, set the store currency to BDT if you want ৳ labels, then review customer deposits under **BD deposits**. For automatic card/bKash/Nagad payments, add your SSLCommerz store ID/password there too (verify the callback URLs against SSLCommerz docs before going live).
+> **v2 update:** This fork adds full Bangladesh payment support (bKash / Nagad / Rocket / Upay manual deposits with admin TrxID review, plus optional SSLCommerz), a store-currency switch (INR ₹ ↔ BDT ৳), coupons, gift cards, product reviews, wishlist, support tickets, announcements, editable Terms/Privacy/Refund/FAQ pages, stock limits, compare-at discount pricing, and more. The original India UPI/Main Panel flow is unchanged.
+
 
 ---
 

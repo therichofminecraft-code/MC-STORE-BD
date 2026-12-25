@@ -3,30 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Set up your panel</title>
-<meta name="theme-color" content="#0a0a0c">
+<title>Set up MC Store BD — no activation code needed</title>
+<meta name="theme-color" content="#006a4e">
 <link rel="icon" href="/img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Manrope:wght@400;500;700&family=Russo+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/ref.css">
 <link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/bd-theme.css">
 </head>
-<body>
+<body class="bd">
 <a class="skip" href="#main">Skip to content</a>
+<div class="light-layer" aria-hidden="true"><div class="light-scale"><div class="light-ray"></div><div class="light-ray two"></div></div><div class="mote-container"></div></div>
 <div id="app-header"></div>
 <main id="main"><div class="wrap narrow" style="padding-top:clamp(28px,5vw,64px)">
-  <div class="stack">
-    <div><p class="kicker">First-time setup</p><h1 style="font-size:clamp(2rem,5vw,3rem)">Connect your Child Panel</h1><p class="lead" style="margin-top:8px">Link this store to your MrKrishna Main Panel. No config files needed.</p></div>
+  <div class="stack setup-stack">
+    <div class="setup-hero">
+      <p class="kicker">🇧🇩 MC Store BD · First-time setup</p>
+      <h1 style="font-size:clamp(2rem,5vw,3rem)">Set up your store — no activation code</h1>
+      <p class="lead" style="margin-top:8px">No Main Panel, no code, no waiting. Enter your admin email and password and your Minecraft store is ready. Bangladesh payments (bKash, Nagad, Rocket, Upay, SSLCommerz) work out of the box; you can link a Main Panel later from Admin → Payments if you want the India UPI flow.</p>
+    </div>
     <div id="setupMsg"></div>
-    <form class="panel" id="setupForm" autocomplete="off">
-      <div class="field"><label for="mainUrl">Main Panel URL</label><input id="mainUrl" required><small>Where you generated your one-time setup code.</small></div>
-      <div class="field"><label for="code">One-time setup code</label><input id="code" required autocomplete="off" spellcheck="false"><small>Log in to the Main Panel and generate a Child Panel setup code.</small></div>
-      <div class="field"><label for="publicUrl">This panel's public URL</label><input id="publicUrl" required><small>Used for Discord login redirects. Must be the https address customers open.</small></div>
-      <div class="field"><label for="cur">Store currency</label><select id="cur"><option value="INR">India — ₹ INR (UPI via Main Panel)</option><option value="BDT">Bangladesh — ৳ BDT (bKash / Nagad / Rocket / Upay / SSLCommerz)</option></select><small>You can change this later in Admin → Payments. Prices are entered in this currency.</small></div>
-      <div class="field"><label for="pw">Admin password</label><input id="pw" type="password" minlength="10" required autocomplete="new-password"><small>At least 10 characters. Your admin email is the owner email returned by the Main Panel.</small></div>
+    <form class="panel setup-panel" id="setupForm" autocomplete="off">
+      <div class="field"><label for="storeName">Store name</label><input id="storeName" value="MC Store BD" maxlength="60" required><small>Shown in the header and footer of your storefront.</small></div>
+      <div class="field"><label for="email">Admin email</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com"><small>This is the email you will sign in with in Admin. There is no owner email from a Main Panel in this version.</small></div>
+      <div class="field"><label for="publicUrl">This panel's public URL</label><input id="publicUrl" required><small>Used for Discord login redirects. Must be the https address customers open (http://localhost works for local testing).</small></div>
+      <div class="field"><label for="cur">Store currency</label><select id="cur"><option value="BDT" selected>Bangladesh — ৳ BDT (bKash / Nagad / Rocket / Upay / SSLCommerz)</option><option value="INR">India — ₹ INR (UPI via optional Main Panel link)</option></select><small>You can change this later in Admin → Payments. Prices are entered in this currency.</small></div>
+      <div class="field"><label for="pw">Admin password</label><input id="pw" type="password" minlength="10" required autocomplete="new-password"><small>At least 10 characters.</small></div>
       <div class="field"><label for="pw2">Repeat password</label><input id="pw2" type="password" minlength="10" required autocomplete="new-password"></div>
-      <button class="btn" id="setupBtn" type="submit">Finish setup</button>
+      <button class="btn" id="setupBtn" type="submit" style="width:100%">Finish setup — start my store</button>
+      <p class="small muted" style="margin-top:10px;text-align:center">Optional: already have a Main Panel? You can link it later — Admin → Payments → Main Panel. The one-time setup code field from older versions is gone.</p>
     </form>
   </div>
 </div></main>

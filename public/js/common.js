@@ -207,10 +207,23 @@
       document.title = (opts.title ? opts.title + ' – ' : '') + d.store.name;
       MK.setFavicon(d.store.favicon || d.store.icon);
       MK.applyTheme(); MK.renderHeader(active); MK.renderFooter();
+      MK.observeReveals();
       return d;
     }).catch(function (e) {
       if (e.status === 503 && e.code === 'not_configured') { location.href = '/setup'; return; }
       var m = MK.$('main'); if (m) MK.add(MK.clear(m), MK.h('div', { class: 'wrap' }, MK.h('div', { class: 'alert bad', text: 'Could not load the store: ' + e.message })));
     });
+  };
+
+  /* ---------- scroll reveal (BD theme animations) ---------- */
+  MK.observeReveals = function () {
+    var els = document.querySelectorAll('.reveal:not(.in)');
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach(function (el) { el.classList.add('in'); }); return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
   };
 })();

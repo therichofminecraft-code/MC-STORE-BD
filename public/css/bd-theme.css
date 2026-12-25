@@ -1,0 +1,105 @@
+/* MC Store BD — Bangladesh-inspired theme layer.
+   Loaded after ref.css/app.css on the storefront + setup pages.
+   Green (#006a4e) and red (#f42a41) accents over the existing dark-glass
+   foundation: animated aurora background, floating cards, shine sweeps,
+   staggered entrance, smooth hover lift. Respects prefers-reduced-motion. */
+
+:root{
+  --bd-green:#006a4e;
+  --bd-green-bright:#00a651;
+  --bd-red:#f42a41;
+  --bd-gold:#f9a826;
+  --bd-gradient:linear-gradient(120deg,var(--bd-green-bright),#00c389 45%,var(--bd-red));
+}
+
+/* ---------- animated Bangladesh-gradient background ---------- */
+body.bd{background:
+  radial-gradient(1100px 620px at 85% -10%,color-mix(in srgb,var(--bd-green-bright) 26%,transparent),transparent 62%),
+  radial-gradient(900px 560px at -10% 108%,color-mix(in srgb,var(--bd-red) 16%,transparent),transparent 60%),
+  radial-gradient(700px 420px at 50% 55%,color-mix(in srgb,var(--bd-gold) 7%,transparent),transparent 65%),
+  linear-gradient(180deg,#04140d 0%,#020408 42%,#0a0512 100%);
+  background-attachment:fixed}
+body.bd::before{background:color-mix(in srgb,var(--bd-green-bright) 34%,transparent);animation:bdDriftA 26s ease-in-out infinite alternate}
+body.bd::after{background:color-mix(in srgb,var(--bd-red) 18%,transparent);animation:bdDriftB 32s ease-in-out infinite alternate}
+@keyframes bdDriftA{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-90px,60px,0) scale(1.15)}}
+@keyframes bdDriftB{from{transform:translate3d(0,0,0) scale(1.1)}to{transform:translate3d(70px,-50px,0) scale(.95)}}
+
+/* subtle woven / jamdani-inspired dot pattern overlay */
+body.bd .light-layer::before{background:
+  radial-gradient(circle,color-mix(in srgb,var(--bd-green-bright) 14%,transparent),transparent 68%);
+  animation:auroraA 52s infinite ease-in-out alternate}
+body.bd .light-layer::after{background:
+  radial-gradient(circle,color-mix(in srgb,var(--bd-red) 10%,transparent),transparent 68%);
+  animation:auroraB 68s infinite ease-in-out alternate}
+
+/* ---------- header & brand ---------- */
+body.bd .top{border-bottom:1px solid color-mix(in srgb,var(--bd-green-bright) 28%,var(--stroke));
+  background:linear-gradient(90deg,rgba(0,106,78,.20),rgba(10,11,17,.55) 42%,rgba(244,42,65,.12));
+  backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}
+body.bd .brand{font-family:var(--head)}
+body.bd .logo-fallback{background:var(--bd-gradient);color:#fff;border-color:color-mix(in srgb,var(--bd-green-bright) 60%,#fff 12%)}
+body.bd .top nav a[aria-current="page"]{background:color-mix(in srgb,var(--bd-green) 55%,transparent);border:1px solid color-mix(in srgb,var(--bd-green-bright) 45%,transparent)}
+
+/* ---------- hero ---------- */
+body.bd .kicker{color:#3ddc97}
+body.bd .kicker::before{background:var(--bd-gradient);width:26px}
+body.bd .store-hero h1{background:linear-gradient(92deg,#fff 30%,#7dffc4 62%,#ff8fa0 105%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:bdHeroIn .8s var(--ease) both}
+@keyframes bdHeroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+body.bd .lead{animation:bdHeroIn .8s .12s var(--ease) both}
+body.bd .hero-actions{animation:bdHeroIn .8s .24s var(--ease) both}
+
+/* ---------- buttons: green→red shine ---------- */
+body.bd .btn{background:linear-gradient(120deg,var(--bd-green-bright),#009e73 55%,var(--bd-red));
+  border-color:color-mix(in srgb,var(--bd-green-bright) 55%,#fff 10%);color:#fff;
+  box-shadow:0 10px 28px color-mix(in srgb,var(--bd-green-bright) 28%,transparent),inset 0 1px 0 rgba(255,255,255,.28)}
+body.bd .btn:hover{filter:brightness(1.12) saturate(1.1);transform:translateY(-1px)}
+body.bd .btn.ghost{background:var(--glass);color:var(--text);border:1px solid var(--stroke);box-shadow:none}
+body.bd .page-tabs a[aria-current="page"]{background:linear-gradient(120deg,var(--bd-green),var(--bd-green-bright));color:#fff;border-color:color-mix(in srgb,var(--bd-green-bright) 55%,transparent)}
+
+/* ---------- cards: float + shine sweep + lift ---------- */
+body.bd .shop-card{animation:cardIn .55s var(--ease) both,bdFloat 7s ease-in-out infinite alternate;
+  border-color:color-mix(in srgb,var(--bd-green-bright) 22%,var(--stroke))}
+body.bd .shop-card:nth-child(3n+2){animation-delay:0s,.9s}
+body.bd .shop-card:nth-child(3n){animation-delay:0s,1.8s}
+@keyframes bdFloat{from{translate:0 0}to{translate:0 -5px}}
+body.bd .shop-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.13) 50%,transparent 62%);
+  transform:translateX(-120%);transition:transform .9s var(--ease)}
+body.bd .shop-card:hover::after{transform:translateX(120%)}
+body.bd .shop-card:hover{border-color:color-mix(in srgb,var(--bd-green-bright) 48%,var(--stroke));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 30px 60px rgba(0,0,0,.52),0 0 0 1px color-mix(in srgb,var(--bd-red) 14%,transparent)}
+body.bd .shop-card.is-featured{border-color:color-mix(in srgb,var(--bd-red) 42%,var(--stroke))}
+body.bd .shop-cta{background:linear-gradient(120deg,var(--bd-green-bright),#009e73 60%,var(--bd-red));color:#fff;
+  border-color:color-mix(in srgb,var(--bd-green-bright) 55%,#fff 12%)}
+body.bd .shop-cta:hover{filter:brightness(1.12)}
+body.bd .coin-img,body.bd .key-img{animation:bdSpinSlow 9s ease-in-out infinite alternate}
+@keyframes bdSpinSlow{from{transform:rotate(-4deg) scale(1)}to{transform:rotate(4deg) scale(1.06)}}
+body.bd .browse-tile:hover{border-color:color-mix(in srgb,var(--bd-green-bright) 45%,var(--stroke));transform:translateY(-3px)}
+
+/* ---------- setup page ---------- */
+body.bd .setup-hero{text-align:left;animation:bdHeroIn .7s var(--ease) both}
+body.bd .setup-panel{animation:bdHeroIn .7s .15s var(--ease) both;
+  border-color:color-mix(in srgb,var(--bd-green-bright) 32%,var(--stroke));
+  background:linear-gradient(160deg,color-mix(in srgb,var(--bd-green) 16%,rgba(255,255,255,.03)),rgba(255,255,255,.025) 55%,color-mix(in srgb,var(--bd-red) 8%,transparent));
+  box-shadow:0 28px 70px rgba(0,0,0,.5)}
+body.bd .field input:focus,body.bd .field select:focus,body.bd .field textarea:focus{
+  border-color:var(--bd-green-bright);box-shadow:0 0 0 3px color-mix(in srgb,var(--bd-green-bright) 22%,transparent)}
+
+/* ---------- footer ---------- */
+body.bd .footer-name{background:linear-gradient(92deg,#fff 25%,#7dffc4 70%,#ff8fa0 108%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+body.bd .footer-kicker{color:#3ddc97}
+
+/* ---------- scroll reveal (JS adds .in) ---------- */
+body.bd .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+body.bd .reveal.in{opacity:1;transform:none}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  body.bd::before,body.bd::after,body.bd .shop-card,body.bd .coin-img,body.bd .key-img,
+  body.bd .store-hero h1,body.bd .lead,body.bd .hero-actions,body.bd .setup-hero,body.bd .setup-panel{animation:none!important}
+  body.bd .shop-card::after{display:none}
+  body.bd .reveal{opacity:1;transform:none}
+}
